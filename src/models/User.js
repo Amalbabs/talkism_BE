@@ -8,6 +8,22 @@ export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 export const passwordMaxBytes = 72;
 export const bcryptRounds = 12;
 
+const emailLocalPartPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i;
+const emailDomainPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+const phonePattern = /^\+?(?:\d|\(\d+\))(?:[ .-]?(?:\d|\(\d+\)))*$/;
+
+function isEmailAddress(email) {
+  if (!emailPattern.test(email)) return false;
+
+  const [localPart, domain] = email.split('@');
+  return localPart.length <= 64 && emailLocalPartPattern.test(localPart) && emailDomainPattern.test(domain);
+}
+
+function isPhoneNumber(phone) {
+  const digits = phone.replace(/\D/g, '').length;
+  return digits >= 7 && digits <= 15 && phonePattern.test(phone);
+}
+
 const userSchema = new mongoose.Schema({
   employeeId: {
     type: String,
@@ -20,7 +36,7 @@ const userSchema = new mongoose.Schema({
     default: () => `EMP-${randomUUID()}`,
   },
   name: { type: String, required: true, trim: true, maxlength: 150 },
-  email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254, match: emailPattern },
+  email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
   password: {
     type: String,
     required: true,
@@ -52,6 +68,15 @@ const userSchema = new mongoose.Schema({
 });
 
 userSchema.index({ role: 1, name: 1, _id: 1 });
+
+userSchema.pre('validate', function () {
+  if (this.isModified('email') && this.email && !isEmailAddress(this.email)) {
+    this.invalidate('email', 'Enter a valid email address.');
+  }
+  if (this.isModified('phone') && this.phone && !isPhoneNumber(this.phone)) {
+    this.invalidate('phone', 'Enter a phone number with 7 to 15 digits.');
+  }
+});
 
 userSchema.pre('save', async function () {
   if (this.isModified('password')) {

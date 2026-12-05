@@ -119,11 +119,11 @@ signOut();
 | Field | Validation |
 | --- | --- |
 | `name` | Up to 150 characters |
-| `email` | Valid email format, up to 254 characters, unique and normalized to lowercase |
+| `email` | Valid email format, up to 254 characters with up to 64 before `@`. Trimmed, normalized to lowercase, and unique. |
 | `password` | At least 8 characters when creating or updating and at most 72 UTF-8 bytes |
 | `employeeId` | Up to 64 characters, unique and normalized to uppercase. Starts with a letter or digit and may contain letters, digits, `_`, and `-`. `SUPERADMIN-BOOTSTRAP` is reserved. |
 | `department`, `designation` | Up to 100 characters each |
-| `phone` | Up to 40 characters |
+| `phone` | Optional string with 7 to 15 digits and up to 40 characters. Accepts a leading `+`, spaces, dashes, periods, and parentheses around digit groups. Send `""` to clear it. |
 | `address` | Up to 500 characters |
 
 ### List employees
