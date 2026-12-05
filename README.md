@@ -19,6 +19,8 @@ Replace the placeholder values before running `npm run dev` or `npm start`. Set 
 
 The default API base URL is `http://localhost:3000`. Set `CORS_ORIGINS` to the exact browser origin of your React app, including its scheme and port. Use commas for multiple origins. For example, `http://localhost:5173` and `http://127.0.0.1:5173` are different origins.
 
+For the Netlify frontend, add `https://talkismlive.netlify.app` to `CORS_ORIGINS` on the Render backend service and save with a deploy. An origin contains the scheme and hostname, so leave `/login` out of the value. When `CORS_ORIGINS` is unset, the backend defaults to the Netlify origin.
+
 ## Endpoints
 
 | Method | Path | Access | Request | Success |

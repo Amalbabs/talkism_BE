@@ -44,7 +44,8 @@ function startupConfig() {
     throw new HttpError(500, 'Set JWT_SECRET to a random secret of at least 32 bytes.');
   }
 
-  const corsOrigins = (process.env.CORS_ORIGINS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+  const corsOrigins = (process.env.CORS_ORIGINS ?? 'https://talkismlive.netlify.app')
+    .split(',').map((value) => value.trim()).filter(Boolean);
   const trustedProxies = (process.env.TRUST_PROXY ?? '').split(',').map((value) => value.trim()).filter(Boolean);
   return { port, mongoUri, jwtSecret, corsOrigins, trustProxy: trustedProxies.length ? trustedProxies : false };
 }
